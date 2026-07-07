@@ -83,6 +83,18 @@ class TripwireClient:
     def get_version(self, version_id: str) -> Any:
         return self.request("GET", f"/versions/{version_id}")
 
+    def list_allowlist_software_results(self, filters: Mapping[str, Any] | None = None) -> Any:
+        return self.request("GET", "/allowlists/softwareResults", query=filters)
+
+    def list_allowlist_open_port_results(self, filters: Mapping[str, Any] | None = None) -> Any:
+        return self.request("GET", "/allowlists/openPortResults", query=filters)
+
+    def list_allowlist_user_results(self, filters: Mapping[str, Any] | None = None) -> Any:
+        return self.request("GET", "/allowlists/userResults", query=filters)
+
+    def list_allowlist_service_results(self, filters: Mapping[str, Any] | None = None) -> Any:
+        return self.request("GET", "/allowlists/serviceResults", query=filters)
+
     def promote_versions(
         self,
         *,
@@ -158,7 +170,18 @@ def _records_from_payload(data: Any) -> list[Any] | None:
         return data
     if not isinstance(data, dict):
         return None
-    for key in ("items", "data", "results", "nodes", "versions", "policyTestResults"):
+    for key in (
+        "items",
+        "data",
+        "results",
+        "nodes",
+        "versions",
+        "policyTestResults",
+        "softwareResults",
+        "openPortResults",
+        "userResults",
+        "serviceResults",
+    ):
         value = data.get(key)
         if isinstance(value, list):
             return value

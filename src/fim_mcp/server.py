@@ -40,7 +40,7 @@ def te_list_nodes(
     summaries: bool = False,
     raw: bool = False,
 ) -> Any:
-    """Search Tripwire nodes. Pass Tripwire query parameters in filters."""
+    """Search Tripwire nodes. Pass Tripwire query parameters in filters. Has failures reflects if node has failed to run a check/rule previously"""
     with_client = _client()
     try:
         data = with_client.list_nodes(filters, summaries=summaries)
@@ -116,7 +116,7 @@ def te_list_versions(
     latest: bool = True,
     raw: bool = False,
 ) -> Any:
-    """Search element versions. Use filters for nodeId, ruleName, isPromoted, severityRange, paging, and other API parameters."""
+    """Search element versions. Use filters for nodeId, nodelabel (aka nodename), ruleName, isPromoted, severityRange, paging, and other API parameters."""
     with_client = _client()
     try:
         data = with_client.list_versions(filters, latest=latest)
@@ -151,6 +151,125 @@ def te_get_version(version_id: str, raw: bool = False) -> Any:
         return summarize_records(
             [data],
             ("id", "elementId", "elementName", "nodeId", "nodeLabel", "ruleName", "severity", "isPromoted"),
+        )
+    finally:
+        with_client.close()
+
+
+@mcp.tool()
+def te_list_allowlist_software_results(
+    filters: dict[str, Any] | None = None,
+    raw: bool = False,
+) -> Any:
+    """Search allowlist software results. Use filters for node, software, paging, and other API parameters."""
+    with_client = _client()
+    try:
+        data = with_client.list_allowlist_software_results(filters)
+        return _result(
+            data,
+            raw,
+            (
+                "id",
+                "nodeId",
+                "nodeLabel",
+                "name",
+                "softwareName",
+                "vendor",
+                "version",
+                "path",
+                "status",
+                "creationTime",
+            ),
+        )
+    finally:
+        with_client.close()
+
+
+@mcp.tool()
+def te_list_allowlist_open_port_results(
+    filters: dict[str, Any] | None = None,
+    raw: bool = False,
+) -> Any:
+    """Search allowlist open port results. Use filters for node, port, protocol, paging, and other API parameters."""
+    with_client = _client()
+    try:
+        data = with_client.list_allowlist_open_port_results(filters)
+        return _result(
+            data,
+            raw,
+            (
+                "id",
+                "nodeId",
+                "nodeLabel",
+                "port",
+                "protocol",
+                "address",
+                "processName",
+                "serviceName",
+                "status",
+                "creationTime",
+            ),
+        )
+    finally:
+        with_client.close()
+
+
+@mcp.tool()
+def te_list_allowlist_user_results(
+    filters: dict[str, Any] | None = None,
+    raw: bool = False,
+) -> Any:
+    """Search allowlist user results. Use filters for node, user, paging, and other API parameters."""
+    with_client = _client()
+    try:
+        data = with_client.list_allowlist_user_results(filters)
+        return _result(
+            data,
+            raw,
+            (
+                "id",
+                "nodeId",
+                "nodeLabel",
+                "userName",
+                "username",
+                "name",
+                "uid",
+                "gid",
+                "homeDirectory",
+                "shell",
+                "status",
+                "creationTime",
+            ),
+        )
+    finally:
+        with_client.close()
+
+
+@mcp.tool()
+def te_list_allowlist_service_results(
+    filters: dict[str, Any] | None = None,
+    raw: bool = False,
+) -> Any:
+    """Search allowlist service results. Use filters for node, service, paging, and other API parameters."""
+    with_client = _client()
+    try:
+        data = with_client.list_allowlist_service_results(filters)
+        return _result(
+            data,
+            raw,
+            (
+                "id",
+                "nodeId",
+                "nodeLabel",
+                "name",
+                "serviceName",
+                "displayName",
+                "state",
+                "startMode",
+                "path",
+                "status",
+                "creationTime",
+            ),
         )
     finally:
         with_client.close()

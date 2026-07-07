@@ -17,3 +17,11 @@ def test_summarize_records_selects_known_fields() -> None:
         ("id", "name"),
     )
     assert summary == {"count": 1, "items": [{"id": "1", "name": "node-a"}]}
+
+
+def test_summarize_records_recognizes_allowlist_result_payloads() -> None:
+    summary = summarize_records(
+        {"softwareResults": [{"id": "software-1", "name": "curl", "secret": "ignored"}]},
+        ("id", "name"),
+    )
+    assert summary == {"count": 1, "items": [{"id": "software-1", "name": "curl"}]}

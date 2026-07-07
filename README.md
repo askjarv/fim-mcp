@@ -7,6 +7,7 @@ The first version wraps the core FIM workflows:
 - list and fetch nodes
 - get policy test results
 - list and fetch element versions
+- explore allowlist software, open port, user, and service results
 - promote element versions
 - check promote request status
 - make a raw Tripwire API request for uncovered endpoints
@@ -59,6 +60,54 @@ For MCP clients that need a command:
 
 If your Python user scripts directory is on PATH, the installed `fim-mcp` command works too.
 
+## Use with Codex
+
+Codex reads MCP server definitions from `config.toml` in your Codex home directory. On Windows this is usually:
+
+```text
+C:\Users\<you>\.codex\config.toml
+```
+
+After running the setup steps above, add this to that file. Use the full path to the virtual environment Python for the repo:
+
+```toml
+[mcp_servers.fim-mcp]
+command = 'C:\path\to\fim-mcp\.venv\Scripts\python.exe'
+args = ['-m', 'fim_mcp']
+startup_timeout_sec = 30
+
+[mcp_servers.fim-mcp.env]
+TE_HOST = 'https://TECONSOLEHOST/api'
+TE_USERNAME = 'administrator'
+TE_API_TOKEN = 'replace-with-token'
+TE_VERIFY_SSL = 'false'
+TE_TIMEOUT = '30'
+```
+
+For this checkout, the command path would look like:
+
+```toml
+command = 'C:\Users\chris\Downloads\vibes\te mcp\.venv\Scripts\python.exe'
+```
+
+If you install the package somewhere already on PATH, you can use the console script instead:
+
+```toml
+[mcp_servers.fim-mcp]
+command = 'fim-mcp'
+args = []
+startup_timeout_sec = 30
+
+[mcp_servers.fim-mcp.env]
+TE_HOST = 'https://TECONSOLEHOST/api'
+TE_USERNAME = 'administrator'
+TE_API_TOKEN = 'replace-with-token'
+TE_VERIFY_SSL = 'false'
+TE_TIMEOUT = '30'
+```
+
+Restart Codex, or start a new Codex session, after editing `config.toml`. To verify the server is available, ask Codex to list Tripwire Enterprise nodes or call `te_get_status`. If the server starts correctly, Codex will have access to the `te_*` tools listed below.
+
 ## Tools
 
 - `te_get_status`
@@ -68,6 +117,10 @@ If your Python user scripts directory is on PATH, the installed `fim-mcp` comman
 - `te_get_policy_test_result`
 - `te_list_versions`
 - `te_get_version`
+- `te_list_allowlist_software_results`
+- `te_list_allowlist_open_port_results`
+- `te_list_allowlist_user_results`
+- `te_list_allowlist_service_results`
 - `te_promote_versions`
 - `te_get_promote_request`
 - `te_api_request`
