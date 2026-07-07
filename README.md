@@ -1,4 +1,4 @@
-# fortra-fim-mcp
+# fim-mcp
 
 Local stdio MCP server for the Tripwire Enterprise REST API.
 
@@ -35,7 +35,7 @@ TE_TIMEOUT=30
 ## Run
 
 ```powershell
-python -m fortra_fim_mcp
+python -m fim_mcp
 ```
 
 For MCP clients that need a command:
@@ -43,9 +43,9 @@ For MCP clients that need a command:
 ```json
 {
   "mcpServers": {
-    "fortra-fim-mcp": {
+    "fim-mcp": {
       "command": "python",
-      "args": ["-m", "fortra_fim_mcp"],
+      "args": ["-m", "fim_mcp"],
       "env": {
         "TE_HOST": "https://TECONSOLEHOST/api",
         "TE_USERNAME": "administrator",
@@ -57,7 +57,7 @@ For MCP clients that need a command:
 }
 ```
 
-If your Python user scripts directory is on PATH, the installed `fortra-fim-mcp` command works too.
+If your Python user scripts directory is on PATH, the installed `fim-mcp` command works too.
 
 ## Tools
 

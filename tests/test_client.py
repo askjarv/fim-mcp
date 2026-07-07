@@ -1,4 +1,4 @@
-from fortra_fim_mcp.client import TripwireClient, summarize_records
+from fim_mcp.client import TripwireClient, summarize_records
 
 
 def test_clean_query_expands_lists_and_booleans() -> None:

@@ -8,7 +8,7 @@ from .client import TripwireClient, summarize_records
 from .config import load_config
 
 
-mcp = FastMCP("fortra-fim-mcp")
+mcp = FastMCP("fim-mcp")
 
 
 def _client() -> TripwireClient:
