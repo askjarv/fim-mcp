@@ -155,7 +155,7 @@ class TripwireClient:
 
 
 def summarize_records(data: Any, fields: tuple[str, ...]) -> JsonObject:
-    records = _records_from_payload(data)
+    records = records_from_payload(data)
     if records is None:
         return {"data": data}
 
@@ -165,7 +165,7 @@ def summarize_records(data: Any, fields: tuple[str, ...]) -> JsonObject:
     }
 
 
-def _records_from_payload(data: Any) -> list[Any] | None:
+def records_from_payload(data: Any) -> list[Any] | None:
     if isinstance(data, list):
         return data
     if not isinstance(data, dict):
